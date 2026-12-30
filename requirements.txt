@@ -1,0 +1,8 @@
+openai==1.54.3
+python-dotenv
+SpeechRecognition
+pyttsx3
+sounddevice
+numpy
+scipy
+httpx==0.27.2
