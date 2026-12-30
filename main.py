@@ -1,20 +1,34 @@
-from ai.brain import ask_ai
+from ai.brain import KNOWLEDGE_BASE, ask_ai
+from ai.memory import ConversationMemory
 from voice.speech_to_text import listen
 from voice.text_to_speech import speak
+import time
+
+
+EXIT_WORDS = {"exit", "quit", "goodbye", "stop", "bye"}
 
 
 
 def start_assistant():
 
-    speak(
-        "Hello, I am JumaAI Customer Assistant. "
+    memory = ConversationMemory()
+
+    greeting = (
+        "Hello, I am JumaAI Receptionist. "
         "How can I help you today?"
     )
+
+
+    print("\nAssistant:", greeting)
+
+    speak(greeting)
+    memory.add_assistant_message(greeting)
 
 
     while True:
 
         try:
+
 
             user_input = listen()
 
@@ -23,23 +37,56 @@ def start_assistant():
                 continue
 
 
-            if user_input.lower() in [
-                "exit",
-                "quit",
-                "goodbye",
-                "stop"
-            ]:
 
-                speak(
+            print(
+                "\nCustomer:",
+                user_input
+            )
+
+
+
+            if user_input.lower().strip() in EXIT_WORDS:
+
+
+                goodbye = (
                     "Thank you for contacting JumaAI. "
                     "Have a great day."
                 )
 
+
+                print(
+                    "\nAssistant:",
+                    goodbye
+                )
+
+
+                speak(goodbye)
+
                 break
 
 
-            answer = ask_ai(
-                user_input
+            memory.add_user_message(
+                user_input,
+                KNOWLEDGE_BASE.get("services", [])
+            )
+
+            answer = memory.answer_memory_question(user_input)
+            if answer is None:
+                print("[AI] Generating response...")
+                answer = ask_ai(memory)
+
+            if not answer:
+                answer = (
+                    "I'm sorry, I couldn't generate a response. "
+                    "Would you like to leave a callback request?"
+                )
+
+            memory.add_assistant_message(answer)
+
+
+            print(
+                "\nAssistant:",
+                answer
             )
 
 
@@ -48,26 +95,40 @@ def start_assistant():
             )
 
 
+            # allow SAPI to completely release microphone
+            time.sleep(0.5)
+
+
+
         except KeyboardInterrupt:
 
+
+            print(
+                "\nStopping assistant..."
+            )
+
+
             speak(
-                "Goodbye. Thank you for using JumaAI."
+                "Thank you for contacting JumaAI. Goodbye."
             )
 
             break
 
 
+
         except Exception as error:
 
+
             print(
-                "System Error:",
+                "[SYSTEM ERROR]",
                 error
             )
 
+
             speak(
-                "Sorry, I am having trouble processing your request. "
-                "Please try again."
+                "Sorry, I am having trouble processing your request."
             )
+
 
 
 

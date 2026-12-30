@@ -1,7 +1,7 @@
 openai==1.54.3
 python-dotenv
 SpeechRecognition
-pyttsx3
+pywin32
 sounddevice
 numpy
 scipy

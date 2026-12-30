@@ -1,1 +1,37 @@
-{}
+{
+  "company": "JumaAI",
+  "owner": {
+    "name": "Brian Juma",
+    "roles": [
+      "Software Engineer",
+      "AI Engineer",
+      "Full-Stack and Mobile Developer",
+      "IoT Developer",
+      "STEM Trainer"
+    ]
+  },
+  "services": [
+    "Website development",
+    "Mobile application development",
+    "AI solutions and automation",
+    "Voice AI assistants and customer support automation",
+    "IoT and Robotics solutions",
+    "Software engineering services",
+    "Technical training in coding and robotics"
+  ],
+  "pricing": null,
+  "working_hours": null,
+  "availability": null,
+  "callback_policy": {
+    "collect": [
+      "name",
+      "phone number",
+      "optional email address",
+      "service or assistance requested",
+      "callback preference"
+    ],
+    "retention": "current conversation only",
+    "follow_up_guaranteed": false
+  },
+  "appointment_policy": "Treat appointment requests as callback requests. Do not confirm or claim that an appointment is booked."
+}
